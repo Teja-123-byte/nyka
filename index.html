@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nykaa • Beauty & Wellness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      overflow-x: hidden;
+    }
+
+    .hero-bg { 
+      background-size: cover; 
+      background-position: center; 
+      transition: opacity 1.2s ease-in-out;
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.9s ease-out;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card {
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-card img {
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.08);
+    }
+
+    #searchInput:focus {
+      box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.2);
+      border-color: #e91e63;
+    }
+
+    .btn-bounce:active {
+      transform: scale(0.96);
+      transition: transform 0.1s;
+    }
+
+    #cartModal {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #cartModal.flex {
+      opacity: 1;
+    }
+
+    #cartModal .bg-white {
+      transform: scale(0.85);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #cartModal.flex .bg-white {
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Top Bar -->
+  <div class="bg-[#e91e63] text-white text-center py-2 text-sm font-medium">
+    FREE Shipping on orders above ₹499 • 30 Days Return • 100% Authentic
+  </div>
+
+  <!-- Header (unchanged) -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-10">
+        <a href="#" class="text-3xl font-bold tracking-tighter text-[#e91e63]">nykaa</a>
+  <div class="flex items-center gap-4 p-4 bg-white shadow-md rounded-2xl mb-6 max-w-7xl mx-auto px-6">
+    <span class="font-semibold">System Status: <span id="statusLabel" class="text-gray-500">{{ status }}</span></span>
+    
+    
+  </div>        
+        <div class="relative w-96">
+          <input id="searchInput" type="text" 
+                 class="w-full pl-12 py-3 rounded-full border border-gray-200 focus:outline-none text-sm transition-all duration-300"
+                 placeholder="Search lipstick, serum, skincare..."/>
+          <i class="fa-solid fa-magnifying-glass absolute left-5 top-3.5 text-gray-400"></i>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-8 text-xl">
+        <a href="#" class="hover:text-pink-600 transition-colors"><i class="fa-regular fa-heart"></i></a>
+        <a href="#" class="hover:text-pink-600 transition-colors"><i class="fa-regular fa-user"></i></a>
+        <div onclick="openCart()" class="relative cursor-pointer hover:text-pink-600 transition-colors">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-pink-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="border-t bg-white">
+      <div class="max-w-7xl mx-auto px-6 py-3 flex gap-8 text-sm font-medium overflow-x-auto">
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Makeup</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Skincare</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Haircare</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Fragrance</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Bath & Body</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap transition-colors">Nykaa Luxe</a>
+        <a href="#" class="hover:text-pink-600 whitespace-nowrap text-pink-600 font-semibold transition-colors">Sale 🔥</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Carousel - NEW festive/glam images -->
+  <div id="heroCarousel" class="relative h-[580px] overflow-hidden">
+    <!-- Slides populated by JS below -->
+  </div>
+
+  <!-- Categories - NEW visible high-quality images -->
+  <div class="max-w-7xl mx-auto px-6 py-10 animate-on-scroll">
+    <h2 class="text-2xl font-semibold mb-6">Shop by Category</h2>
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://i.ytimg.com/vi/V4-3L1UYqDM/maxresdefault.jpg" class="w-full h-44 object-cover" alt="Festive Lipstick & Glam">
+        <p class="text-center py-4 font-medium">Lipstick & Lips</p>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://thumbs.dreamstime.com/b/luxurious-gold-serum-bottle-skincare-product-photography-droplets-ai-generated-close-up-shot-elegant-against-353860794.jpg" class="w-full h-44 object-cover" alt="Serum">
+        <p class="text-center py-4 font-medium">Serums & Treatments</p>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://wwd.com/wp-content/uploads/2023/02/LM_SP23_RFF_Hero_Still_02_R150.jpg" class="w-full h-44 object-cover" alt="Foundation">
+        <p class="text-center py-4 font-medium">Foundation & Base</p>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://thumbs.dreamstime.com/b/close-up-shot-elegant-gold-skincare-serum-bottles-luxurious-packaging-rich-golden-liquid-highlight-premium-quality-353860964.jpg" class="w-full h-44 object-cover" alt="Skincare">
+        <p class="text-center py-4 font-medium">Skincare</p>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://media.cnn.com/api/v1/images/stellar/prod/kerastase-elixir-ultime.png?c=16x9&q=h_720,w_1280,c_fill" class="w-full h-44 object-cover" alt="Hair Oil">
+        <p class="text-center py-4 font-medium">Hair Care</p>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition-all duration-300">
+        <img src="https://thumbs.dreamstime.com/b/luxury-perfume-bottle-elegant-fragrance-high-quality-photo-353023243.jpg" class="w-full h-44 object-cover" alt="Perfume">
+        <p class="text-center py-4 font-medium">Fragrance</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section - NEW product images -->
+  <div class="max-w-7xl mx-auto px-6 py-12 bg-white animate-on-scroll">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-3xl font-semibold">Featured Products</h2>
+    </div>
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      <!-- Products loaded by JS -->
+    </div>
+  </div>
+  <button onclick="toggleMonitor()" id="monitorBtn" class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-bold">
+    Start Monitoring
+  </button>
+  <!-- Cart Modal (unchanged) -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
+    <div class="bg-white w-full max-w-lg mx-4 rounded-3xl overflow-hidden">
+      <div class="p-6 border-b flex justify-between items-center">
+        <h3 class="text-2xl font-semibold">Your Cart</h3>
+        <button onclick="closeCart()" class="text-3xl leading-none hover:text-gray-700 transition-colors">×</button>
+      </div>
+      <div id="cartItems" class="p-6 max-h-[60vh] overflow-auto"></div>
+      <div class="p-6 border-t">
+        <div class="flex justify-between text-lg font-medium mb-6">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button onclick="checkout()" 
+                class="w-full bg-[#e91e63] hover:bg-pink-700 text-white py-4 rounded-2xl font-semibold text-lg transition-colors btn-bounce">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-2xl font-bold text-white mb-2">nykaa</p>
+      <p>© 2026 Nykaa. Made for demo with ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind config
+    tailwind.config = {
+      content: [],
+      theme: { extend: { colors: { pink: { 600: '#e91e63' } } } }
+    };
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let allProducts = [];
+    let currentSlide = 0;
+
+    // Hero Slides - NEW festive/glam images
+    const heroSlides = [
+      { img: "https://i.ytimg.com/vi/V4-3L1UYqDM/maxresdefault.jpg", title: "Festive Glam", subtitle: "Up to 50% Off on Premium Makeup" },
+      { img: "https://www.manyavar.com/dw/image/v2/BJZV_PRD/on/demandware.static/-/Library-Sites-ManyavarSharedLibrary/default/dwaa545998/Bridal-Makeup-Trends_From-Minimalist-to-Glamorous-Looks_Blog_1.jpg", title: "Bridal Glow", subtitle: "Timeless Beauty Essentials" },
+      { img: "https://thumbs.dreamstime.com/b/luxury-perfume-bottle-elegant-fragrance-high-quality-photo-353023243.jpg", title: "Nykaa Luxe", subtitle: "Curated Premium Brands" }
+    ];
+
+    function renderHero() {
+      const container = document.getElementById('heroCarousel');
+      container.innerHTML = heroSlides.map((slide, i) => `
+        <div class="hero-bg absolute inset-0 flex items-center transition-opacity duration-1000 ${i === 0 ? 'opacity-100' : 'opacity-0'}" 
+             style="background-image: url('${slide.img}');"
+             data-slide="${i}">
+          <div class="max-w-7xl mx-auto px-6 text-white drop-shadow-2xl">
+            <h1 class="text-6xl font-bold mb-4">${slide.title}</h1>
+            <p class="text-3xl mb-8">${slide.subtitle}</p>
+            <button onclick="runBackend()" 
+                    class="bg-white text-pink-600 px-10 py-4 rounded-full font-semibold hover:bg-pink-100 transition-all btn-bounce">
+              Shop Now
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % heroSlides.length;
+        updateHeroSlide();
+      }, 5000);
+    }
+
+    function updateHeroSlide() {
+      document.querySelectorAll('[data-slide]').forEach(slide => {
+        const idx = parseInt(slide.getAttribute('data-slide'));
+        slide.style.opacity = idx === currentSlide ? '1' : '0';
+      });
+    }
+
+    function loadProducts() {
+      allProducts = [
+        {id:1, name:"Matte Liquid Lipstick - Ruby Red", price:699, image:"https://i.ytimg.com/vi/V4-3L1UYqDM/maxresdefault.jpg", brand:"Maybelline", rating:4.7},
+        {id:2, name:"Hyaluronic Acid Serum 2%", price:1299, image:"https://thumbs.dreamstime.com/b/luxurious-gold-serum-bottle-skincare-product-photography-droplets-ai-generated-close-up-shot-elegant-against-353860794.jpg", brand:"The Ordinary", rating:4.8},
+        {id:3, name:"Fit Me Matte + Poreless Foundation", price:899, image:"https://wwd.com/wp-content/uploads/2023/02/LM_SP23_RFF_Hero_Still_02_R150.jpg", brand:"Maybelline", rating:4.5},
+        {id:4, name:"10% Niacinamide Face Serum", price:799, image:"https://thumbs.dreamstime.com/b/close-up-shot-elegant-gold-skincare-serum-bottles-luxurious-packaging-rich-golden-liquid-highlight-premium-quality-353860964.jpg", brand:"Minimalist", rating:4.6},
+        {id:5, name:"Extraordinary Oil Hair Serum", price:699, image:"https://media.cnn.com/api/v1/images/stellar/prod/kerastase-elixir-ultime.png?c=16x9&q=h_720,w_1280,c_fill", brand:"L'Oréal Paris", rating:4.4},
+        {id:6, name:"Eye Drama Kajal - Black", price:499, image:"https://i.ytimg.com/vi/3kphJUYF9kE/sddefault.jpg", brand:"Lakmé", rating:4.3},
+        {id:7, name:"Superstay Matte Ink Lipstick", price:849, image:"https://www.manyavar.com/dw/image/v2/BJZV_PRD/on/demandware.static/-/Library-Sites-ManyavarSharedLibrary/default/dwaa545998/Bridal-Makeup-Trends_From-Minimalist-to-Glamorous-Looks_Blog_1.jpg", brand:"Maybelline", rating:4.6},
+        {id:8, name:"Vitamin C Serum", price:1099, image:"https://thumbs.dreamstime.com/b/luxurious-gold-cosmetic-serum-bottle-dropper-elegant-skincare-product-photography-ai-generated-close-up-shot-design-353858511.jpg", brand:"Plum", rating:4.7},
+      ];
+
+      renderProducts(allProducts);
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(product => `
+        <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100 animate-on-scroll">
+          <div class="relative">
+            <img src="${product.image}" class="w-full h-72 object-cover">
+            <div class="absolute top-3 right-3 bg-white/90 text-xs font-bold px-3 py-1 rounded-full">
+              ${product.brand}
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-medium line-clamp-2 min-h-[52px]">${product.name}</h3>
+            <div class="flex items-center gap-2 mt-3">
+              <span class="text-yellow-500">★</span>
+              <span class="text-sm">${product.rating}</span>
+            </div>
+            <div class="flex justify-between items-end mt-4">
+              <div>
+                <span class="text-2xl font-semibold">₹${product.price}</span>
+              </div>
+              <button onclick="addToCart(${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image}')" 
+                      class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2.5 rounded-2xl text-sm font-medium transition-colors btn-bounce">
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      setTimeout(() => {
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          el.classList.add('visible');
+        });
+      }, 100);
+    }
+
+    // Cart, search, scroll animation functions remain the same as before
+    function addToCart(id, name, price, image) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.quantity++;
+      else cart.push({id, name, price, image, quantity: 1});
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert(`${name} added to cart!`);
+    }
+
+    function updateCartCount() {
+      document.getElementById('cartCount').textContent = 
+        cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function openCart() {
+      const modal = document.getElementById('cartModal');
+      const itemsDiv = document.getElementById('cartItems');
+      let html = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        html += `
+          <div class="flex gap-4 py-4 border-b">
+            <img src="${item.image}" class="w-20 h-20 object-cover rounded-2xl">
+            <div class="flex-1">
+              <p class="font-medium">${item.name}</p>
+              <p class="text-sm text-gray-500">₹${item.price} × ${item.quantity}</p>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 transition-colors">Remove</button>
+          </div>`;
+      });
+
+      itemsDiv.innerHTML = html || `<p class="text-center py-12 text-gray-400">Your cart is empty</p>`;
+      document.getElementById('cartTotal').textContent = `₹${total}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCart() {
+      const modal = document.getElementById('cartModal');
+      modal.classList.remove('flex');
+      setTimeout(() => modal.classList.add('hidden'), 400);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      openCart();
+      updateCartCount();
+    }
+
+    function checkout() {
+      alert("Thank you! This is a demo — order placed successfully 🎉");
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      closeCart();
+      updateCartCount();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtered = allProducts.filter(p => 
+        p.name.toLowerCase().includes(term) || 
+        (p.brand && p.brand.toLowerCase().includes(term))
+      );
+      renderProducts(filtered.length ? filtered : allProducts);
+    });
+
+    function handleScroll() {
+      document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+
+    window.onload = () => {
+      renderHero();
+      loadProducts();
+      updateCartCount();
+      handleScroll();
+    };
+  </script>
+
+<button onclick="runBackend()">click here for offers</button>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
